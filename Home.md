@@ -77,9 +77,12 @@ packager
 
 #### Functions
 
-`packager::set_repository($repository_name)` - When you don't want to use the default `GLOBAL_REPOSITORY_ADDRESS`, you can set your own $repository_name.
+`packager::set_repository($repository_name)` - When you don't want to use the default -`GLOBAL_REPOSITORY_ADDRESS`, you can set your own $repository_name.
+
 `packager::set_cache_dir($cache_dir)` - same, but with cache directory.
+
 `packager::get_module($module_name)` - download module and put it where it belongs.
+
 `packager::cleanup` - does nothing yet.
 
 ### core/oop
@@ -91,7 +94,9 @@ oop
 
 #### Functions
 `new($namespace $constructor_args $object_name)` - creates new "object" of $namespace type, calls its' constructor (`__construct`) with $constructor_args separated with `,`, assigns it an $object_name;
+
 `call($object $function_name $args)` - calls a "method" ($function_name) of an "object" with name $object with arguments ($args) separated with `,`
+
 `destroy($object $args)` - equivalent to `call $object '__destruct' $args. $args is once again, separated with `,`
 
 **NB** (and raise an issue to myself): you better not be passing any args with ',' in them now! (will remove **NB** when it is no longer necessary) **NB**
@@ -107,7 +112,11 @@ oop
 
 #### Functions
 `bootstrap_load_environment` - loads environment.
+
 `bootstrap_load_module($module)` - loads $module, sets its' namespace and does other black magick (e.g. makes functions accept their named parameters),
+
 `bootstrap_module_from_namespace($namespace)` - lookup function used to find modules providing $namespace
+
 `bootstrap_load_namespace($namespace)` - loads modules providing $namespace
+
 `bootstrap_trace` - prints out a stack trace
